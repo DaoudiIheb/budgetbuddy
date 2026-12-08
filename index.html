@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BudgetBuddy</title>
+  <meta name="description" content="BudgetBuddy helps young people learn to budget, track their spending and save, in Tunisian dinars.">
+  <meta name="theme-color" content="#1D2349">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- The only external library: Chart.js, pinned version. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-action="skip">Skip to content</a>
+
+  <div class="app no-nav">
+    <header class="app-header" id="app-header"></header>
+    <nav class="app-nav" id="app-nav" aria-label="Main" hidden></nav>
+
+    <main id="main" tabindex="-1">
+      <div id="banner" class="banner" role="alert" hidden></div>
+      <noscript><p class="banner">BudgetBuddy needs JavaScript to work. Please turn it on in your browser.</p></noscript>
+
+      <section id="screen-onboarding" class="screen" aria-label="Welcome" hidden></section>
+      <section id="screen-home" class="screen" aria-label="Home" hidden></section>
+      <section id="screen-history" class="screen" aria-label="History" hidden></section>
+      <section id="screen-charts" class="screen" aria-label="Charts" hidden></section>
+      <section id="screen-goals" class="screen" aria-label="Goals" hidden></section>
+      <section id="screen-badges" class="screen" aria-label="Badges" hidden></section>
+      <section id="screen-family" class="screen" aria-label="Family overview" hidden></section>
+      <section id="screen-settings" class="screen" aria-label="Settings" hidden></section>
+    </main>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-relevant="additions"></div>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"><div class="sheet-body"></div></dialog>
+  <dialog id="confirm" class="sheet" aria-labelledby="confirm-title"></dialog>
+
+  <div id="debug" hidden></div>
+</body>
+</html>
