@@ -94,11 +94,35 @@ img { display: block; }
 @media (min-width: 420px) { .logo-text { display: inline; } }
 .app.no-nav .logo-text { display: inline; }
 
+/* Presentation note: centred in the header on wide screens, its own row under the logo on phones. */
+.app-header { flex-wrap: wrap; }
+.header-note {
+  order: 3;
+  flex: 1 0 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 193, 69, 0.18);
+  color: var(--sun);
+  font-size: 0.8125rem; font-weight: 700;
+  text-align: center;
+}
+/* Between 901 and 999 px the header has two rows, so the sticky sidebar starts lower. */
+@media (min-width: 901px) and (max-width: 999px) {
+  .app-nav { top: 104px; height: calc(100vh - 104px); }
+}
+@media (min-width: 1000px) {
+  .app-header { flex-wrap: nowrap; }
+  .header-note { order: 0; flex: 0 1 auto; min-width: 0; margin: 0 auto; }
+}
+
 .me { display: flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; }
 .me-avatar { font-size: 1.5rem; }
 .me-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.switcher { display: flex; gap: 6px; overflow-x: auto; padding: 2px; }
+/* flex-basis 0 keeps the avatars on the logo row; extra avatars scroll sideways. */
+.switcher { display: flex; gap: 6px; overflow-x: auto; padding: 2px; flex: 1 1 0; min-width: 0; }
+.switcher > :first-child { margin-left: auto; }
+@media (min-width: 1000px) { .switcher { flex: 0 1 auto; } }
 .avatar-btn {
   flex-shrink: 0;
   width: 44px; height: 44px; border-radius: 50%;

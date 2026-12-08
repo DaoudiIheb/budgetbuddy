@@ -289,10 +289,11 @@ function emptyState(emoji, text, extra = '') {
  */
 export function renderHeader(state) {
   const logo = `<span class="logo"><img src="assets/icons/logo.svg" alt="" width="32" height="32"><span class="logo-text">BudgetBuddy</span></span>`;
-  if (!state) return logo;
+  const note = `<p class="header-note"><span aria-hidden="true">✨</span> Snapshot created especially for Miss Ajbouni's presentation</p>`;
+  if (!state) return `${logo}${note}`;
   const active = getActiveProfile(state);
   if (state.mode !== 'family') {
-    return `${logo}<span class="me"><span class="me-avatar" aria-hidden="true">${esc(active.avatar)}</span><span class="me-name">${esc(active.name)}</span></span>`;
+    return `${logo}${note}<span class="me"><span class="me-avatar" aria-hidden="true">${esc(active.avatar)}</span><span class="me-name">${esc(active.name)}</span></span>`;
   }
   const buttons = state.profiles
     .map((p) => {
@@ -301,7 +302,7 @@ export function renderHeader(state) {
         <span aria-hidden="true">${esc(p.avatar)}</span><span class="sr-only">${esc(p.name)}${role}</span></button>`;
     })
     .join('');
-  return `${logo}<div class="switcher" role="group" aria-label="Switch profile. Active: ${esc(active.name)}">${buttons}</div>`;
+  return `${logo}${note}<div class="switcher" role="group" aria-label="Switch profile. Active: ${esc(active.name)}">${buttons}</div>`;
 }
 
 /**
@@ -727,7 +728,7 @@ export function renderFamily({ state, today }) {
           <div class="wide"><dt>Active goal</dt><dd>${goalLine}</dd></div>
         </dl>
         <div class="btn-row child-actions">
-          <button type="button" class="btn btn-primary" data-action="open-child" data-id="${esc(child.id)}">Open<span class="sr-only"> ${esc(child.name)}'s</span> dashboard</button>
+          <button type="button" class="btn btn-primary" data-action="open-child" data-id="${esc(child.id)}"><span>Open<span class="sr-only"> ${esc(child.name)}'s</span> dashboard</span></button>
           <button type="button" class="icon-btn" data-action="edit-child" data-id="${esc(child.id)}" aria-label="Edit ${esc(child.name)}">${icon('edit')}</button>
           <button type="button" class="icon-btn" data-action="remove-child" data-id="${esc(child.id)}" aria-label="Remove ${esc(child.name)}">${icon('trash')}</button>
         </div></li>`;
